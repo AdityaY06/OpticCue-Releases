@@ -15,7 +15,7 @@
       padding: 36px 20px; line-height: 1.6;
     }
     .card {
-      max-width: 780px; width: 100%; background: #131820;
+      max-width: 800px; width: 100%; background: #131820;
       border: 1px solid #232b36; border-radius: 20px; padding: 40px 36px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
@@ -51,6 +51,7 @@
     .copy-btn {
       background: #1e2631; color: #e5e7eb; border: 1px solid #303a48;
       border-radius: 8px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      flex-shrink: 0;
     }
     .copy-btn:hover { background: #273140; }
     .note { font-size: 13px; color: #9ca3af; margin-bottom: 32px; }
@@ -61,7 +62,7 @@
       letter-spacing: 0.08em; color: #9ca3af; margin-bottom: 14px;
     }
     .features {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px; margin-bottom: 32px;
     }
     .feat {
@@ -80,12 +81,22 @@
     }
     .tier.featured {
       border-color: rgba(16, 185, 129, 0.55);
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, #0e1319 55%);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.09) 0%, #0e1319 55%);
     }
-    .tier-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
-    .tier-name { font-size: 18px; font-weight: 700; }
-    .tier-price { font-size: 20px; font-weight: 700; color: #34d399; }
-    .tier-price span { font-size: 13px; font-weight: 500; color: #9ca3af; }
+    .tier-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .tier-name { font-size: 18px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+    .deal-tag {
+      font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 2px 8px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+    .tier-price { font-size: 20px; font-weight: 700; color: #34d399; white-space: nowrap; }
+    .tier-price .strike {
+      font-size: 13.5px; font-weight: 500; color: #6b7280;
+      text-decoration: line-through; margin-right: 6px;
+    }
+    .tier-price span.unit { font-size: 13px; font-weight: 500; color: #9ca3af; }
+    .tier-meta { font-size: 12px; color: #9ca3af; margin-bottom: 14px; }
     .tier ul { list-style: none; margin-bottom: 20px; }
     .tier li {
       font-size: 13.5px; color: #d1d5db; padding: 5px 0;
@@ -119,8 +130,8 @@
     <h1>OpticCue</h1>
     <p class="sub">
       A native macOS menu-bar vision overlay and automation engine built with Swift 6, ScreenCaptureKit,
-      and on-device Apple Vision OCR. Highlight answers, run dual-window Auto-MCQ &amp; Auto-Input, and
-      track live daily API quotas with zero backend servers.
+      and on-device Apple Vision OCR. Highlight answers, run fully automatic Auto-MCQ &amp; Auto-Input with
+      live click-target previews, and track daily API quotas with zero backend servers.
     </p>
 
     <div class="actions">
@@ -133,7 +144,7 @@
          href="https://checkout.dodopayments.com/buy/pdt_0NtlFihYas3k8L6HHwVEV?quantity=1"
          target="_blank" rel="noopener"
          data-umami-event="click-subscribe">
-        Upgrade to Pro
+        Upgrade to Pro — ₹29/mo
       </a>
       <a class="btn btn-secondary"
          href="https://github.com/AdityaY06/OpticCue-Releases"
@@ -154,19 +165,19 @@
       <strong>Screen Recording</strong> (and <strong>Accessibility</strong> for Auto modes) in System Settings.
     </p>
 
-    <div class="section-title">What’s New in v2.0</div>
+    <div class="section-title">What’s New in v2.1</div>
     <section class="features">
       <div class="feat">
-        <h3>Highlighter &amp; Auto Modes</h3>
-        <p>Click-through Highlighter plus dual-window Auto-MCQ, Auto-Input, and Smart AutoPilot with instant <code>Esc</code> and mouse-move kill-switches.</p>
+        <h3>Guarded Full Auto-MCQ</h3>
+        <p>Live click-target preview dots, Pause/Resume &amp; Step-1 HUD, dual OCR+dHash page-turn detection, and an automatic Submit-button safety guard.</p>
       </div>
       <div class="feat">
-        <h3>Live API Fuel Gauge</h3>
-        <p>Real-time daily quota tracking and automatic 429/503 waterfall failover across Gemini, Groq, OpenRouter, and local Ollama.</p>
+        <h3>Structured AI Reasoning</h3>
+        <p>Hybrid Vision + OCR fusion on Gemini 2.5 Flash/Pro with multi-select support, confidence badges, and an in-memory Session Review Log.</p>
       </div>
       <div class="feat">
-        <h3>Zero-Backend Privacy</h3>
-        <p>Persistent <code>SCStream</code> frame buffer, local OCR deduplication cache, and direct HTTPS calls strictly between your Mac and your API provider.</p>
+        <h3>API Fuel Gauge &amp; Privacy</h3>
+        <p>Live daily quota tracking with 429/503 waterfall failover across Gemini, Groq, OpenRouter, and Ollama — strictly direct from your Mac.</p>
       </div>
     </section>
 
@@ -176,8 +187,9 @@
         <div>
           <div class="tier-head">
             <span class="tier-name">Free</span>
-            <span class="tier-price">$0</span>
+            <span class="tier-price">₹0</span>
           </div>
+          <div class="tier-meta">Free forever · No credit card</div>
           <ul>
             <li>Highlighter Mode (5 captures / day)</li>
             <li>On-device Apple Vision OCR</li>
@@ -195,13 +207,16 @@
       <div class="tier featured">
         <div>
           <div class="tier-head">
-            <span class="tier-name">Pro</span>
-            <span class="tier-price">$5<span> / mo</span></span>
+            <span class="tier-name">Pro <span class="deal-tag">90% Off</span></span>
+            <span class="tier-price">
+              <span class="strike">₹290</span>₹29<span class="unit"> / mo</span>
+            </span>
           </div>
+          <div class="tier-meta">Launch offer · Sales tax included</div>
           <ul>
-            <li>Unlimited daily captures</li>
-            <li>Auto-MCQ, Auto-Input &amp; Smart AutoPilot modes</li>
-            <li>Multi-provider API pool with live failover</li>
+            <li>Unlimited daily captures &amp; Session Review Log</li>
+            <li>Auto-MCQ, Auto-Input &amp; Smart AutoPilot with Pause/Resume</li>
+            <li>Multi-provider API pool with live 429/503 failover</li>
             <li>Activate on up to 2 Macs via License Key</li>
           </ul>
         </div>

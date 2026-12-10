@@ -58,3 +58,192 @@
 
     .section-title {
       font-size: 13px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: #9ca3af; margin-bottom: 14px;
+    }
+    .features {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; margin-bottom: 32px;
+    }
+    .feat {
+      background: #0e1319; border: 1px solid #232b36; border-radius: 14px; padding: 16px;
+    }
+    .feat h3 { font-size: 15px; color: #f3f4f6; margin-bottom: 6px; }
+    .feat p { font-size: 13px; color: #9ca3af; line-height: 1.5; }
+
+    .pricing {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px; margin-bottom: 32px;
+    }
+    .tier {
+      background: #0e1319; border: 1px solid #232b36; border-radius: 16px;
+      padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .tier.featured {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, #0e1319 55%);
+    }
+    .tier-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+    .tier-name { font-size: 18px; font-weight: 700; }
+    .tier-price { font-size: 20px; font-weight: 700; color: #34d399; }
+    .tier-price span { font-size: 13px; font-weight: 500; color: #9ca3af; }
+    .tier ul { list-style: none; margin-bottom: 20px; }
+    .tier li {
+      font-size: 13.5px; color: #d1d5db; padding: 5px 0;
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .tier li::before { content: "✓"; color: #34d399; font-weight: 700; }
+    .tier .btn { width: 100%; padding: 11px 16px; font-size: 14px; }
+
+    footer {
+      border-top: 1px solid #232b36; padding-top: 20px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      font-size: 13.5px; color: #9ca3af;
+    }
+    footer a { color: #34d399; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 540px) {
+      .card { padding: 28px 20px; }
+      h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge-row">
+      <span class="pill">macOS 14+ Universal</span>
+      <span class="pill muted">v2.0.0</span>
+      <span class="pill muted" id="dl-count">Downloads: …</span>
+    </div>
+
+    <h1>OpticCue</h1>
+    <p class="sub">
+      A native macOS menu-bar vision overlay and automation engine built with Swift 6, ScreenCaptureKit,
+      and on-device Apple Vision OCR. Highlight answers, run dual-window Auto-MCQ &amp; Auto-Input, and
+      track live daily API quotas with zero backend servers.
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-primary"
+         href="https://github.com/AdityaY06/OpticCue-Releases/releases/latest/download/OpticCue-2.0.0.dmg"
+         data-umami-event="download-dmg">
+        Download DMG (v2.0.0)
+      </a>
+      <a class="btn btn-pro"
+         href="PASTE_YOUR_DODO_CHECKOUT_URL"
+         target="_blank" rel="noopener"
+         data-umami-event="click-subscribe">
+        Upgrade to Pro
+      </a>
+      <a class="btn btn-secondary"
+         href="https://github.com/AdityaY06/OpticCue-Releases"
+         target="_blank" rel="noopener"
+         data-umami-event="view-github">
+        Releases
+      </a>
+    </div>
+
+    <div class="code-box">
+      <code id="brew-cmd">brew install --cask AdityaY06/tap/opticcue</code>
+      <button class="copy-btn" id="copy-btn" data-umami-event="copy-brew">Copy</button>
+    </div>
+
+    <p class="note">
+      Using the manual <code>.dmg</code>? Drag <strong>OpticCue</strong> to Applications, then run
+      <code>xattr -cr /Applications/OpticCue.app</code> once in Terminal before opening. Grant
+      <strong>Screen Recording</strong> (and <strong>Accessibility</strong> for Auto modes) in System Settings.
+    </p>
+
+    <div class="section-title">What’s New in v2.0</div>
+    <section class="features">
+      <div class="feat">
+        <h3>Highlighter &amp; Auto Modes</h3>
+        <p>Click-through Highlighter plus dual-window Auto-MCQ, Auto-Input, and Smart AutoPilot with instant <code>Esc</code> and mouse-move kill-switches.</p>
+      </div>
+      <div class="feat">
+        <h3>Live API Fuel Gauge</h3>
+        <p>Real-time daily quota tracking and automatic 429/503 waterfall failover across Gemini, Groq, OpenRouter, and local Ollama.</p>
+      </div>
+      <div class="feat">
+        <h3>Zero-Backend Privacy</h3>
+        <p>Persistent <code>SCStream</code> frame buffer, local OCR deduplication cache, and direct HTTPS calls strictly between your Mac and your API provider.</p>
+      </div>
+    </section>
+
+    <div class="section-title">Plans</div>
+    <section class="pricing">
+      <div class="tier">
+        <div>
+          <div class="tier-head">
+            <span class="tier-name">Free</span>
+            <span class="tier-price">$0</span>
+          </div>
+          <ul>
+            <li>Highlighter Mode (5 captures / day)</li>
+            <li>On-device Apple Vision OCR</li>
+            <li>Bring your own Gemini / OpenAI-compatible key</li>
+            <li>Local-only privacy, zero telemetry</li>
+          </ul>
+        </div>
+        <a class="btn btn-secondary"
+           href="https://github.com/AdityaY06/OpticCue-Releases/releases/latest/download/OpticCue-2.0.0.dmg"
+           data-umami-event="download-dmg">
+          Download Free
+        </a>
+      </div>
+
+      <div class="tier featured">
+        <div>
+          <div class="tier-head">
+            <span class="tier-name">Pro</span>
+            <span class="tier-price">$5<span> / mo</span></span>
+          </div>
+          <ul>
+            <li>Unlimited daily captures</li>
+            <li>Auto-MCQ, Auto-Input &amp; Smart AutoPilot modes</li>
+            <li>Multi-provider API pool with live failover</li>
+            <li>Activate on up to 2 Macs via License Key</li>
+          </ul>
+        </div>
+        <a class="btn btn-primary"
+           href="PASTE_YOUR_DODO_CHECKOUT_URL"
+           target="_blank" rel="noopener"
+           data-umami-event="click-subscribe">
+          Get Pro License Key
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <span>Built by <strong>SinOfGreed</strong></span>
+      <span>
+        <a href="https://github.com/AdityaY06/OpticCue-Releases/releases" target="_blank" rel="noopener">All Releases</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/AdityaY06" target="_blank" rel="noopener">GitHub (@AdityaY06)</a>
+      </span>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+      const cmd = document.getElementById("brew-cmd").textContent;
+      await navigator.clipboard.writeText(cmd);
+      const btn = document.getElementById("copy-btn");
+      btn.textContent = "Copied!";
+      setTimeout(() => (btn.textContent = "Copy"), 1800);
+    });
+
+    fetch("https://api.github.com/repos/AdityaY06/OpticCue-Releases/releases")
+      .then(r => r.json())
+      .then(releases => {
+        if (!Array.isArray(releases)) throw new Error("Rate limited");
+        const total = releases.reduce((sum, rel) =>
+          sum + (rel.assets || []).reduce((a, asset) => a + (asset.download_count || 0), 0), 0);
+        document.getElementById("dl-count").textContent = `Downloads: ${total.toLocaleString()}`;
+      })
+      .catch(() => {
+        document.getElementById("dl-count").textContent = "macOS 14+ Ready";
+      });
+  </script>
+</body>
+</html>
